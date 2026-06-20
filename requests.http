@@ -1,0 +1,57 @@
+### Variáveis
+@baseUrl = http://localhost:7071/api
+
+### Criar usuário válido
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "Name": "João Silva",
+  "Age": 30,
+  "Cpf": "12345678909"
+}
+
+### Criar usuário com CPF inválido (espera 400)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "Name": "Maria Souza",
+  "Age": 25,
+  "Cpf": "11111111111"
+}
+
+### Criar usuário com nome vazio (espera 400)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "Name": "",
+  "Age": 25,
+  "Cpf": "12345678909"
+}
+
+### Criar usuário com idade negativa (espera 400)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "Name": "Pedro Lima",
+  "Age": -1,
+  "Cpf": "12345678909"
+}
+
+### Body vazio (espera 400)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+
+
+### Listar todos os usuários
+GET {{baseUrl}}/users
+
+### Buscar usuário por id (troque o GUID por um id válido retornado na criação)
+GET {{baseUrl}}/users/00000000-0000-0000-0000-000000000000
+
+### Buscar usuário inexistente (espera 404)
+GET {{baseUrl}}/users/11111111-1111-1111-1111-111111111111

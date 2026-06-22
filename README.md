@@ -136,6 +136,9 @@ curl http://localhost:7071/api/users/{id}
 curl http://localhost:7071/api/users
 ```
 
+#### Using the `.http` request collection
+A ready-to-use [`requests.http`](./requests.http) file is included at the project root, covering all endpoints (success and error cases). With [VS Code REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) installed (or Visual Studio's native `.http` support), open the file, make sure `func start` is running, and click **Send Request** above any block to see the response inline.
+
 ## 📋 Response Structure
 
 ### Success — Create/Get (200 OK)
